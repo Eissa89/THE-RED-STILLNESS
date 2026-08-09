@@ -775,9 +775,6 @@
         day.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
       });
       
-      setTimeout(() => {
-        window.dispatchEvent(new Event('scroll'));
-      }, 300);
     }
     
     // إضافة فلترة للأيام
@@ -809,24 +806,38 @@
       });
     }
     
-    // تهيئة أحداث التمرير
+    // تهيئة أحداث التمرير باستخدام IntersectionObserver لتجنب بطء التمرير وإعادة التصميم المستمرة (Layout Thrashing)
     function setupScrollAnimations() {
-      window.addEventListener('scroll', () => {
-        const days = document.querySelectorAll('.day');
-        const scrollPosition = window.scrollY;
-        
-        days.forEach((day, index) => {
-          const dayPosition = day.getBoundingClientRect().top;
-          const screenPosition = window.innerHeight / 1.3;
-          
-          if (dayPosition < screenPosition) {
-            setTimeout(() => {
+      const days = document.querySelectorAll('.day');
+
+      if ('IntersectionObserver' in window) {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px 0px -8% 0px', // إزاحة طفيفة لمحاكاة تأثير التمرير الأصلي
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const day = entry.target;
               day.style.opacity = '1';
               day.style.transform = 'translateY(0)';
-            }, index * 100);
-          }
+              observer.unobserve(day); // إيقاف المراقبة بمجرد ظهور العنصر لتحسين الأداء
+            }
+          });
+        }, observerOptions);
+
+        days.forEach(day => {
+          observer.observe(day);
         });
-      });
+      } else {
+        // Fallback في حال عدم دعم المتصفح لـ IntersectionObserver
+        days.forEach(day => {
+          day.style.opacity = '1';
+          day.style.transform = 'translateY(0)';
+        });
+      }
     }
     
     // تهيئة تثبيت PWA
