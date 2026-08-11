@@ -1,11 +1,11 @@
 // service-worker.js
-const CACHE_NAME = 'red-stillness-v1';
+const CACHE_NAME = 'red-stillness-v2';
 const urlsToCache = [
   '/',
   '/index.html',
   '/manifest.json',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-  // يمكنك إضافة أي أصول أخرى هنا
+  'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;500;700;900&display=swap'
 ];
 
 // تثبيت Service Worker
