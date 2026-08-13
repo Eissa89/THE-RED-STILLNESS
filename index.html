@@ -5,7 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>THE RED STILLNESS // مركز السيطرة والتوجيه التكتيكي</title>
   <meta name="theme-color" content="#08090B">
-  <meta name="description" content="مركز السيطرة والتحكم النفسي - 33 استراتيجية تكتيكية">
+  <meta name="description" content="بروتوكول السيطرة والتحكم النفسي - 33 استراتيجية تكتيكية ممتدة على 33 يوماً للتحكم السلوكي والانضباط الذاتي الفائق.">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THE RED STILLNESS // مركز السيطرة والتوجيه التكتيكي">
+  <meta property="og:description" content="بروتوكول السيطرة والتحكم النفسي - 33 استراتيجية تكتيكية ممتدة على 33 يوماً للتحكم السلوكي والانضباط الذاتي الفائق.">
+  <meta property="og:image" content="file_000000004f8062438edbcd7b5cd2d562.png">
+
+  <!-- FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "ما هو بروتوكول THE RED STILLNESS؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "هو برنامج استراتيجي ممتد لـ 33 يومًا يهدف إلى تمكين الانضباط الذاتي والتحكم النفسي والسلوكي الفائق عبر 33 استراتيجية تكتيكية."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "كيف أستخدم برنامج الـ33 يومًا؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "يمكنك استكشاف وتطبيق الاستراتيجيات الـ 33 بحرية، وتسجيل ملاحظاتك الميدانية لكل يوم، وتحديد الأيام التي تم إنجازها بنجاح لمتابعة تقدمك الإجمالي."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل يمكنني إكمال الأيام بأي ترتيب؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نعم، يعتمد النظام على نموذج إكمال حر (FREE-SELECTION) يتيح لك اختيار وتطبيق أي استراتيجية تراها مناسبة لظروفك الميدانية واليومية دون أي قيود متتالية."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "أين يتم حفظ التقدم والملاحظات؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "يتم حفظ جميع بيانات تقدمك وسجلات ملاحظاتك الميدانية محليًا وبشكل آمن داخل متصفحك (LocalStorage) دون إرسالها لأي خادم خارجي لضمان الخصوصية التامة وسرية معلوماتك."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل يمكن استخدام النظام من الهاتف؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نعم، النظام مصمم بشكل كامل ومتوافق مع الهواتف والأجهزة اللوحية كموقع ويب ديناميكي وتطبيقات الويب التقدمية (PWA) مما يتيح لك استخدامه بكفاءة وسلاسة أثناء التنقل."
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Fonts: Cairo for Arabic, Orbitron for Technical labels and numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1084,9 +1140,599 @@
         display: none;
       }
     }
+
+    /* ==========================================================
+       JULES / BOLT — TACTICAL COMMAND CENTER REDESIGN ADDITIONS
+       ========================================================== */
+
+    /* Intro Screen styling */
+    .intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--obsidian);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-main);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
+    }
+    .intro-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-content {
+      position: relative;
+      max-width: 600px;
+      z-index: 2;
+    }
+    .pulse-crimson {
+      box-shadow: 0 0 10px rgba(177, 18, 38, 0.4);
+      border: 1px solid var(--crimson);
+      animation: pulse-crimson-btn 2s infinite;
+    }
+    @keyframes pulse-crimson-btn {
+      0% { box-shadow: 0 0 10px rgba(177, 18, 38, 0.4); }
+      50% { box-shadow: 0 0 20px rgba(177, 18, 38, 0.8); }
+      100% { box-shadow: 0 0 10px rgba(177, 18, 38, 0.4); }
+    }
+
+    /* Hero Cinematic Section */
+    .hero-cinematic {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 30px;
+      margin-bottom: 40px;
+      padding: 25px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .hero-cinematic {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+      }
+    }
+    .hero-video-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: #000;
+      border: 2px solid var(--crimson);
+      box-shadow: var(--glow-crimson);
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .hero-video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-hud-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      border: 1px solid rgba(177, 18, 38, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .hero-hud-corner {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--muted-gold);
+      pointer-events: none;
+    }
+    .hero-hud-top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .hero-hud-top-right { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+    .hero-hud-bottom-left { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+    .hero-hud-bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    .hero-video-play-fallback {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(8, 9, 11, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+      color: var(--text-main);
+      text-align: center;
+      padding: 15px;
+    }
+    .hero-video-play-fallback i {
+      font-size: 3rem;
+      color: var(--crimson);
+      margin-bottom: 15px;
+      text-shadow: var(--glow-crimson);
+    }
+    .hero-video-play-fallback span {
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      color: var(--muted-gold);
+      letter-spacing: 2px;
+    }
+
+    /* View navigation system */
+    .view-navigation {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 30px auto;
+      max-width: 600px;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 15px;
+    }
+    .view-tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 4px;
+    }
+    .view-tab:hover {
+      color: var(--text-main);
+      border-color: var(--muted-gold);
+      background: rgba(199, 169, 74, 0.05);
+    }
+    .view-tab.active {
+      color: var(--text-main);
+      border-color: var(--crimson);
+      background: rgba(177, 18, 38, 0.15);
+      box-shadow: inset 0 0 10px rgba(177, 18, 38, 0.2);
+    }
+
+    /* Matrix grid styling */
+    .matrix-container {
+      display: none;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+    @media (min-width: 480px) {
+      .matrix-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .matrix-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .matrix-grid { grid-template-columns: repeat(11, 1fr); }
+    }
+    .matrix-cell {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 15px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+    }
+    .matrix-cell:hover {
+      border-color: var(--muted-gold);
+      background: rgba(199, 169, 74, 0.05);
+      transform: scale(1.05);
+    }
+    .matrix-cell.active-day {
+      border-color: var(--crimson);
+      box-shadow: 0 0 12px rgba(177, 18, 38, 0.5);
+      background: rgba(177, 18, 38, 0.1);
+    }
+    .matrix-cell.completed-day {
+      border-color: var(--muted-gold);
+      background: rgba(199, 169, 74, 0.08);
+    }
+    .matrix-cell-num {
+      font-family: var(--font-tech);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .matrix-cell-status {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .matrix-cell.completed-day .matrix-cell-num {
+      color: var(--muted-gold);
+    }
+    .matrix-cell.completed-day .matrix-cell-status {
+      color: var(--muted-gold);
+    }
+    .matrix-cell.active-day .matrix-cell-num {
+      color: var(--crimson);
+      text-shadow: var(--glow-crimson);
+    }
+    .matrix-cell.active-day .matrix-cell-status {
+      color: var(--crimson);
+    }
+
+    /* Summary view styling */
+    .summary-container {
+      display: none;
+    }
+    .summary-completed-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-top: 25px;
+      margin-bottom: 30px;
+    }
+    .summary-completed-item {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 15px 20px;
+      border-right: 4px solid var(--muted-gold);
+    }
+    .summary-completed-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-completed-day {
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      color: var(--muted-gold);
+    }
+    .summary-completed-notes {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      border-radius: 4px;
+      border-left: 2px solid var(--panel-border);
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+    .summary-empty-msg {
+      text-align: center;
+      padding: 40px;
+      background: var(--panel-bg);
+      border: 1px dashed var(--panel-border);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Final state screen */
+    .final-state-terminal {
+      margin-top: 40px;
+      background: #050608;
+      border: 2px dashed var(--text-dark);
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-state-terminal.unlocked {
+      border: 2px solid var(--crimson);
+      box-shadow: var(--glow-crimson);
+      animation: terminal-boot 1.5s ease-out forwards;
+    }
+    @keyframes terminal-boot {
+      0% { border-color: var(--text-dark); box-shadow: none; background: #000; }
+      50% { border-color: var(--muted-gold); box-shadow: 0 0 10px rgba(199, 169, 74, 0.2); }
+      100% { border-color: var(--crimson); box-shadow: var(--glow-crimson); }
+    }
+    .final-state-lock-icon {
+      font-size: 3rem;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+      transition: all 0.5s ease;
+    }
+    .final-state-terminal.unlocked .final-state-lock-icon {
+      color: var(--crimson);
+      transform: scale(1.1);
+      animation: lock-unlock 1s ease forwards;
+    }
+    @keyframes lock-unlock {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1.1); }
+    }
+    .final-state-title {
+      font-family: var(--font-tech);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .final-state-terminal.unlocked .final-state-title {
+      color: var(--crimson);
+    }
+    .final-state-desc {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      max-width: 500px;
+      margin: 0 auto 15px;
+    }
+    .final-state-terminal.unlocked .final-state-desc {
+      color: var(--text-muted);
+    }
+    .final-state-message {
+      display: none;
+      background: rgba(177, 18, 38, 0.05);
+      border: 1px solid rgba(177, 18, 38, 0.2);
+      padding: 25px;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.8;
+      color: var(--text-main);
+      text-align: center;
+      animation: decrypt-message 2s steps(40) forwards;
+    }
+    @keyframes decrypt-message {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: calc(100% - 40px);
+      max-width: 400px;
+      display: none;
+      background-color: var(--crimson);
+      color: var(--text-main);
+      border: 1px solid var(--muted-gold);
+      box-shadow: var(--glow-crimson);
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .mobile-sticky-cta:hover {
+      background-color: var(--deep-red);
+      transform: translateX(-50%) scale(1.02);
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky-cta {
+        display: flex;
+      }
+    }
+
+    /* Collapsible HUD Archive Sections */
+    .hud-archive-section {
+      margin: 20px auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 1000px;
+    }
+    .hud-archive-header {
+      background: rgba(29, 33, 40, 0.4);
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s ease, border-bottom 0.3s ease;
+    }
+    .hud-archive-header:hover {
+      background: rgba(199, 169, 74, 0.05);
+    }
+    .hud-archive-section.expanded .hud-archive-header {
+      border-bottom: 1px solid var(--panel-border);
+      background: rgba(177, 18, 38, 0.05);
+    }
+    .hud-archive-title {
+      font-family: var(--font-tech);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted-gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hud-archive-title i {
+      color: var(--crimson);
+    }
+    .hud-archive-arrow {
+      transition: transform 0.3s ease;
+      color: var(--text-muted);
+    }
+    .hud-archive-section.expanded .hud-archive-arrow {
+      transform: rotate(180deg);
+    }
+    .hud-archive-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+      padding: 0 20px;
+      background: rgba(8, 9, 11, 0.5);
+    }
+    .hud-archive-section.expanded .hud-archive-content {
+      max-height: 2000px;
+      padding: 20px;
+    }
+
+    /* FAQ Accordion */
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 15px;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .faq-question {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .faq-question i {
+      color: var(--muted-gold);
+      font-size: 0.85rem;
+    }
+    .faq-answer {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      padding-right: 20px;
+    }
+
+    /* Privacy policy */
+    .privacy-terminal {
+      font-family: monospace;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 4px;
+      border-right: 2px solid var(--crimson);
+    }
+
+    /* Scroll-reactive Title */
+    .section-ambient-title {
+      margin: 40px auto 20px;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .section-ambient-title .ambient-num {
+      font-family: var(--font-tech);
+      color: var(--crimson);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .section-ambient-title .ambient-tech {
+      font-family: var(--font-tech);
+      color: var(--text-dark);
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+    .section-ambient-title h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .focused-card-highlight {
+      animation: pulse-focus-border 3s ease-in-out;
+    }
+    @keyframes pulse-focus-border {
+      0% { border-color: var(--panel-border); box-shadow: none; }
+      20% { border-color: var(--crimson); box-shadow: 0 0 15px rgba(177, 18, 38, 0.6); }
+      80% { border-color: var(--crimson); box-shadow: 0 0 15px rgba(177, 18, 38, 0.6); }
+      100% { border-color: var(--panel-border); box-shadow: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section-ambient-title, .stage-header, .fade-in-section, .intro-screen, .final-state-terminal {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- INTRO SCREEN OVERLAY -->
+  <div id="introScreen" class="intro-screen">
+    <div class="intro-content">
+      <span class="tech-prefix" style="font-size: 1rem; letter-spacing: 5px;">CLASSIFIED COGNITIVE PROTOCOL</span>
+      <h1 style="font-size: 3.5rem; margin: 20px 0; color: var(--text-main); font-family: var(--font-tech); text-shadow: var(--glow-crimson);">THE RED STILLNESS</h1>
+      <p style="font-size: 1.4rem; color: var(--text-muted); margin-bottom: 40px; font-weight: 300;">
+        الصمت ليس فراغًا.<br>إنه مساحة تستعيد فيها السيطرة.
+      </p>
+      <span class="tech-prefix" style="color: var(--muted-gold); font-size: 0.9rem; letter-spacing: 2px; display: block; margin-bottom: 20px;">33 DAY PROTOCOL // SEC_LEVEL_A</span>
+      <button id="enterProtocolBtn" class="tech-btn pulse-crimson" style="padding: 16px 40px; font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;">
+        <i class="fas fa-crosshairs"></i> ابدأ البروتوكول
+      </button>
+    </div>
+    <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">
+      <a href="#" id="skipIntroBtn" style="color: var(--text-dark); font-family: var(--font-tech); font-size: 0.75rem; text-decoration: none; letter-spacing: 1px; transition: color 0.3s;" onmouseover="this.style.color='var(--text-muted)'" onmouseout="this.style.color='var(--text-dark)'">SKIP INTRO [ESC]</a>
+    </div>
+  </div>
+
+  <!-- MOBILE STICKY CTA -->
+  <button id="mobileStickyCta" class="mobile-sticky-cta" onclick="handleMobileCtaClick()">
+    <i class="fas fa-crosshairs"></i> ابدأ المهمة // CONTINUE OP
+  </button>
 
   <div class="container">
 
@@ -1126,6 +1772,58 @@
         مركز العمليات والتحكم السلوكي الفائق. 33 استراتيجية تكتيكية ممتدة على 33 يوماً لإحراز السيطرة المطلقة والنفوذ النفسي المستدام.
       </div>
     </header>
+
+    <!-- HERO CINEMATIC SECTION -->
+    <section id="heroSection" class="hero-cinematic fade-in-section">
+      <div class="hero-video-viewport">
+        <!-- Subtle video fallback cover -->
+        <div id="heroVideoFallback" class="hero-video-play-fallback" style="display: none;">
+          <i class="fas fa-play-circle"></i>
+          <span>ACTIVATE TACTICAL FEED</span>
+        </div>
+
+        <!-- Video elements -->
+        <video id="heroVideo" class="hero-video-element" muted playsinline loop preload="auto">
+          <source src="All_Video_Downloader_HD-Video-13.mp4" type="video/mp4">
+        </video>
+
+        <!-- HUD overlay -->
+        <div class="hero-hud-overlay">
+          <div class="hero-hud-corner hero-hud-top-left"></div>
+          <div class="hero-hud-corner hero-hud-top-right"></div>
+          <div class="hero-hud-corner hero-hud-bottom-left"></div>
+          <div class="hero-hud-corner hero-hud-bottom-right"></div>
+
+          <div style="display: flex; justify-content: space-between; width: 100%; font-family: var(--font-tech); font-size: 0.6rem; color: rgba(177, 18, 38, 0.6); direction: ltr;">
+            <span>SYS_REC // FEED_13</span>
+            <span>LOC_33 // STILLNESS</span>
+          </div>
+          <div style="font-family: var(--font-tech); font-size: 0.6rem; color: rgba(177, 18, 38, 0.6); align-self: center; border: 1px dashed rgba(177, 18, 38, 0.3); padding: 5px 10px;">
+            TARGET_ACQUIRED
+          </div>
+          <div style="display: flex; justify-content: space-between; width: 100%; font-family: var(--font-tech); font-size: 0.6rem; color: rgba(177, 18, 38, 0.6); direction: ltr;">
+            <span>FPS_60 // HD_A</span>
+            <span>SYS_ONLINE</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; justify-content: center; text-align: right;">
+        <span class="tech-prefix" style="color: var(--muted-gold); font-size: 0.8rem; margin-bottom: 5px;">CINEMATIC INTEL REPORT</span>
+        <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; color: var(--text-main);">THE RED STILLNESS</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">
+          الصمت ليس مجرد غياب للأصوات، بل هو درع نفسي ومركز قيادة تبنى فيه الخطط التكتيكية بعيداً عن التشويش الخارجي. في هذا الفضاء، يتم إعادة ترويض الوعي وبسط الهيمنة السلوكية الكاملة.
+        </p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <button id="heroPrimaryCta" class="tech-btn" style="flex: 1; min-width: 150px; justify-content: center; background-color: var(--crimson); border-color: var(--crimson);">
+            <i class="fas fa-play"></i> ابدأ البروتوكول
+          </button>
+          <button id="heroSecondaryCta" class="tech-btn" style="flex: 1; min-width: 150px; justify-content: center;">
+            <i class="fas fa-crosshairs"></i> استكشف الاستراتيجيات
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- COMMAND CENTER PANEL (Dashboard) -->
     <section class="command-center fade-in-section">
@@ -1197,30 +1895,192 @@
       </button>
     </div>
 
-    <!-- Search & Filters Section -->
-    <div class="filter-section fade-in-section">
-      <div class="search-wrapper">
-        <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" class="search-input" placeholder="ابحث في الاستراتيجيات التكتيكية...">
+    <!-- MAIN VIEW SWITCHER TABS -->
+    <div class="view-navigation fade-in-section">
+      <button class="view-tab active" data-view="protocol">
+        <i class="fas fa-list-ol"></i>البروتوكول [PROTOCOL]
+      </button>
+      <button class="view-tab" data-view="matrix">
+        <i class="fas fa-th"></i>المصفوفة [MATRIX]
+      </button>
+      <button class="view-tab" data-view="summary">
+        <i class="fas fa-terminal"></i>الملخص [SUMMARY]
+      </button>
+    </div>
+
+    <!-- View 1: Protocol View Container -->
+    <div id="protocolViewContainer" class="view-content-pane">
+      <!-- Search & Filters Section -->
+      <div class="filter-section fade-in-section">
+        <div class="search-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث في الاستراتيجيات التكتيكية...">
+        </div>
+
+        <div class="filter-buttons">
+          <button class="filter-tab active" data-filter="all">ALL</button>
+          <button class="filter-tab" data-filter="active">ACTIVE</button>
+          <button class="filter-tab" data-filter="completed">COMPLETED</button>
+          <button class="filter-tab" data-filter="locked">LOCKED</button>
+        </div>
       </div>
       
-      <div class="filter-buttons">
-        <button class="filter-tab active" data-filter="all">ALL</button>
-        <button class="filter-tab" data-filter="active">ACTIVE</button>
-        <button class="filter-tab" data-filter="completed">COMPLETED</button>
-        <button class="filter-tab" data-filter="locked">LOCKED</button>
+      <!-- Timeline Container where missions are rendered dynamically -->
+      <div class="timeline-container" id="timelineContainer">
+        <!-- Generated via JS -->
       </div>
     </div>
-    
-    <!-- Timeline Container where missions are rendered dynamically -->
-    <div class="timeline-container" id="timelineContainer">
-      <!-- Generated via JS -->
+
+    <!-- View 2: Matrix View Container -->
+    <div id="matrixViewContainer" class="view-content-pane matrix-container">
+      <div class="section-ambient-title" style="margin-top: 10px;">
+        <span class="ambient-num">01</span>
+        <span class="ambient-tech">SEC_MATRIX // SECTOR_GRID</span>
+        <h2>مصفوفة السيطرة التكتيكية</h2>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+        عرض تكتيكي مكثف لجميع الاستراتيجيات الـ 33. يوضح اللون الأحمر المهمة المحددة حاليًا، واللون الذهبي الاستراتيجيات المكتملة. اضغط على أي خلية للانتقال المباشر وتعديل السجلات.
+      </p>
+      <div id="matrixGrid" class="matrix-grid">
+        <!-- Dynamically generated via JS -->
+      </div>
+    </div>
+
+    <!-- View 3: Summary View Container -->
+    <div id="summaryViewContainer" class="view-content-pane summary-container">
+      <div class="section-ambient-title" style="margin-top: 10px;">
+        <span class="ambient-num">02</span>
+        <span class="ambient-tech">SEC_SUMMARY // METRICS_TERMINAL</span>
+        <h2>ملخص العمليات والنتائج</h2>
+      </div>
+
+      <!-- Overall Stats inside Summary View -->
+      <div style="background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 6px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; margin-bottom: 30px;">
+        <div>
+          <div style="font-family: var(--font-tech); font-size: 1.5rem; color: var(--muted-gold); font-weight: 700;" id="sumCompletedPercent">0%</div>
+          <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">نسبة الإنجاز الإجمالي</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-tech); font-size: 1.5rem; color: var(--text-main); font-weight: 700;" id="sumCompletedCount">0 / 33</div>
+          <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">الاستراتيجيات المنجزة</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-tech); font-size: 1.5rem; color: var(--crimson); font-weight: 700;" id="sumRemainingCount">33</div>
+          <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">المهام المتبقية</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 15px;">
+        <i class="fas fa-clipboard-check" style="color: var(--muted-gold); margin-left: 8px;"></i> السجلات والعمليات المنجزة
+      </h3>
+      <div id="summaryCompletedList" class="summary-completed-list">
+        <!-- Dynamically generated via JS -->
+      </div>
+
+      <!-- FINAL STATE VAULT -->
+      <div id="finalStateTerminal" class="final-state-terminal">
+        <div id="terminalLockedState">
+          <i class="fas fa-lock final-state-lock-icon"></i>
+          <div class="final-state-title">قناة التشفير المغلقة [DECRYPTION LOCKED]</div>
+          <div class="final-state-desc">
+            مطلوب إكمال كافة الاستراتيجيات الـ 33 وتوثيق الملاحظات الميدانية لفتح التقرير النهائي وقناة التوجيه السلوكي العام.
+          </div>
+          <div style="display: inline-block; font-family: var(--font-tech); background: rgba(29, 33, 40, 0.6); padding: 5px 12px; font-size: 0.75rem; border-radius: 4px; color: var(--text-dark);">
+            SEC_STATUS // RESTRICTED_FEED
+          </div>
+        </div>
+        <div id="terminalUnlockedState" style="display: none;">
+          <i class="fas fa-unlock-alt final-state-lock-icon"></i>
+          <div class="final-state-title" style="color: var(--muted-gold);">تم فتح قناة التشفير بنجاح [DECRYPTION COMPLETE]</div>
+          <div class="final-state-desc" style="color: var(--text-main);">
+            تهانينا. تم اكتمال بروتوكول الصمت والتحكم النفسي الفائق بنجاح.
+          </div>
+          <div id="finalStateMessage" class="final-state-message" style="display: block;">
+            لقد أكملت البروتوكول.<br><br>
+            لم تكن المهمة أن تصبح شخصًا آخر،<br>
+            بل أن تستعيد السيطرة على نفسك.<br><br>
+            الصمت لم يكن فراغًا.<br>
+            كان مساحة صنعت فيها قرارك.
+          </div>
+        </div>
+      </div>
     </div>
     
     <!-- Cinematic Quote -->
     <div class="quote-container fade-in-section">
       <div class="quote-box">
         "الحرب النفسية هي فن تحويل الضعف إلى قوة، والفوضى إلى نظام، والخوف إلى سلاح."
+      </div>
+    </div>
+
+    <!-- Collapsible FAQ Accordion Section -->
+    <div class="hud-archive-section" id="faqArchiveSection">
+      <div class="hud-archive-header" onclick="toggleArchiveSection('faqArchiveSection')">
+        <div class="hud-archive-title">
+          <i class="fas fa-question-circle"></i> SEC_FAQ // ARCHIVE_DATA
+        </div>
+        <i class="fas fa-chevron-down hud-archive-arrow"></i>
+      </div>
+      <div class="hud-archive-content">
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <div class="faq-question">
+              <i class="fas fa-crosshairs"></i> ما هو بروتوكول THE RED STILLNESS؟
+            </div>
+            <div class="faq-answer">
+              هو برنامج استراتيجي ممتد لـ 33 يومًا يهدف إلى تمكين الانضباط الذاتي والتحكم النفسي والسلوكي الفائق عبر 33 استراتيجية تكتيكية.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <i class="fas fa-crosshairs"></i> كيف أستخدم برنامج الـ33 يومًا؟
+            </div>
+            <div class="faq-answer">
+              يمكنك استكشاف وتطبيق الاستراتيجيات الـ 33 بحرية، وتسجيل ملاحظاتك الميدانية لكل يوم، وتحديد الأيام التي تم إنجازها بنجاح لمتابعة تقدمك الإجمالي.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <i class="fas fa-crosshairs"></i> هل يمكنني إكمال الأيام بأي ترتيب؟
+            </div>
+            <div class="faq-answer">
+              نعم، يعتمد النظام على نموذج إكمال حر (FREE-SELECTION) يتيح لك اختيار وتطبيق أي استراتيجية تراها مناسبة لظروفك الميدانية واليومية دون أي قيود متتالية.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <i class="fas fa-crosshairs"></i> أين يتم حفظ التقدم والملاحظات؟
+            </div>
+            <div class="faq-answer">
+              يتم حفظ جميع بيانات تقدمك وسجلات ملاحظاتك الميدانية محليًا وبشكل آمن داخل متصفحك (LocalStorage) دون إرسالها لأي خادم خارجي لضمان الخصوصية التامة وسرية معلوماتك.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <i class="fas fa-crosshairs"></i> هل يمكن استخدام النظام من الهاتف؟
+            </div>
+            <div class="faq-answer">
+              نعم، النظام مصمم بشكل كامل ومتوافق مع الهواتف والأجهزة اللوحية كموقع ويب ديناميكي وتطبيقات الويب التقدمية (PWA) مما يتيح لك استخدامه بكفاءة وسلاسة أثناء التنقل.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Privacy Section -->
+    <div class="hud-archive-section" id="privacyArchiveSection">
+      <div class="hud-archive-header" onclick="toggleArchiveSection('privacyArchiveSection')">
+        <div class="hud-archive-title">
+          <i class="fas fa-shield-halved"></i> SEC_PRIVACY // ARCHIVE_DATA
+        </div>
+        <i class="fas fa-chevron-down hud-archive-arrow"></i>
+      </div>
+      <div class="hud-archive-content">
+        <div class="privacy-terminal">
+          [SECURE CONNECTION HOST: ONLINE]<br>
+          [DATA SOURCE: LOCALSTORAGE ONLY]<br><br>
+          نحن نحترم خصوصيتك المطلقة. لا يتم جمع أو إرسال أي بيانات عن نشاطك، تقدمك، أو ملاحظاتك الميدانية إلى أي جهة خارجية أو خوادم سحابية. يتم حفظ كافة الملاحظات ومراحل التقدم محلياً وتكتيكياً داخل جهازك فقط (عبر LocalStorage) مما يضمن لك السرية التامة والتحكم الكامل ببياناتك.
+        </div>
       </div>
     </div>
     
@@ -1538,26 +2398,31 @@
       const locked = total - completed;
       const progress = Math.round((completed / total) * 100);
 
-      completedCount.textContent = completed.toString().padStart(2, '0');
-      lockedCount.textContent = locked.toString().padStart(2, '0');
-      progressPercent.textContent = `${progress}%`;
+      if (completedCount) completedCount.textContent = completed.toString().padStart(2, '0');
+      if (lockedCount) lockedCount.textContent = locked.toString().padStart(2, '0');
+      if (progressPercent) progressPercent.textContent = `${progress}%`;
 
       // Draw the circular progress using conic-gradient
       // 100% corresponds to 360 degrees
       const degrees = (progress / 100) * 360;
-      circularProgress.style.background = `conic-gradient(var(--crimson) ${degrees}deg, var(--panel-border) ${degrees}deg)`;
+      if (circularProgress) {
+        circularProgress.style.background = `conic-gradient(var(--crimson) ${degrees}deg, var(--panel-border) ${degrees}deg)`;
+      }
 
       // Update Current Active Mission Highlight Panel
       const currentDay = getCurrentActiveDay();
       const currentStrategy = strategicContent[currentDay - 1];
       
-      highlightDayLabel.textContent = `MISSION DAY ${currentDay.toString().padStart(2, '0')}`;
-      highlightMissionName.textContent = currentStrategy.title;
+      if (highlightDayLabel) highlightDayLabel.textContent = `MISSION DAY ${currentDay.toString().padStart(2, '0')}`;
+      if (highlightMissionName) highlightMissionName.textContent = currentStrategy.title;
 
       // Update PWA install prompt button state
       if (window.matchMedia('(display-mode: standalone)').matches) {
-        installAppBtn.classList.add('hidden');
+        if (installAppBtn) installAppBtn.classList.add('hidden');
       }
+
+      // Sync summary view content
+      updateSummaryView();
     }
 
     // Toggle day completion status
@@ -1846,6 +2711,232 @@
       });
     }
 
+    /* ==========================================================
+       JULES / BOLT — TACTICAL COMMAND CENTER REDESIGN JAVASCRIPT
+       ========================================================== */
+
+    // Active View Status
+    let activeView = 'protocol';
+
+    // View switcher controller
+    function switchView(viewName) {
+      activeView = viewName;
+
+      // Update tabs active class
+      document.querySelectorAll('.view-tab').forEach(tab => {
+        if (tab.dataset.view === viewName) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+
+      // Toggle view containers
+      const protocolContainer = document.getElementById('protocolViewContainer');
+      const matrixContainer = document.getElementById('matrixViewContainer');
+      const summaryContainer = document.getElementById('summaryViewContainer');
+
+      if (viewName === 'protocol') {
+        if (protocolContainer) protocolContainer.style.display = 'block';
+        if (matrixContainer) matrixContainer.style.display = 'none';
+        if (summaryContainer) summaryContainer.style.display = 'none';
+        document.title = "THE RED STILLNESS — البروتوكول";
+      } else if (viewName === 'matrix') {
+        if (protocolContainer) protocolContainer.style.display = 'none';
+        if (matrixContainer) matrixContainer.style.display = 'block';
+        if (summaryContainer) summaryContainer.style.display = 'none';
+        document.title = "THE RED STILLNESS — المصفوفة";
+        generateMatrixGrid();
+      } else if (viewName === 'summary') {
+        if (protocolContainer) protocolContainer.style.display = 'none';
+        if (matrixContainer) matrixContainer.style.display = 'none';
+        if (summaryContainer) summaryContainer.style.display = 'block';
+        document.title = "THE RED STILLNESS — الملخص";
+        updateSummaryView();
+      }
+    }
+
+    // Dynamic Matrix grid generator
+    function generateMatrixGrid() {
+      const grid = document.getElementById('matrixGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const currentDay = getCurrentActiveDay();
+
+      for (let i = 1; i <= 33; i++) {
+        const isCompleted = completedDays.includes(i);
+        const isActive = (i === currentDay);
+
+        const cell = document.createElement('div');
+        cell.className = 'matrix-cell';
+        if (isActive) cell.classList.add('active-day');
+        if (isCompleted) cell.classList.add('completed-day');
+
+        let statusText = 'INCOMPLETE';
+        if (isCompleted) statusText = 'COMPLETED';
+        else if (isActive) statusText = 'TARGET';
+
+        cell.innerHTML = `
+          <span class="matrix-cell-num">${i.toString().padStart(2, '0')}</span>
+          <span class="matrix-cell-status">${statusText}</span>
+        `;
+
+        cell.addEventListener('click', () => {
+          // Switch to protocol tab
+          switchView('protocol');
+
+          // Focus and scroll to the selected strategy
+          const card = document.getElementById(`mission-card-${i}`);
+          if (card) {
+            if (!card.classList.contains('expanded')) {
+              toggleCard(i);
+            } else {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Add focus highlight
+            card.classList.add('focused-card-highlight');
+            setTimeout(() => {
+              card.classList.remove('focused-card-highlight');
+            }, 3000);
+
+            // Update URL hash
+            window.location.hash = `day-${i}`;
+            document.title = `THE RED STILLNESS — اليوم ${i.toString().padStart(2, '0')}`;
+          }
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    // Dynamic Summary view update
+    function updateSummaryView() {
+      const total = 33;
+      const completed = completedDays.length;
+      const remaining = total - completed;
+      const pct = Math.round((completed / total) * 100);
+
+      // Update metrics
+      const sumCompletedPercent = document.getElementById('sumCompletedPercent');
+      const sumCompletedCount = document.getElementById('sumCompletedCount');
+      const sumRemainingCount = document.getElementById('sumRemainingCount');
+
+      if (sumCompletedPercent) sumCompletedPercent.textContent = `${pct}%`;
+      if (sumCompletedCount) sumCompletedCount.textContent = `${completed} / ${total}`;
+      if (sumRemainingCount) sumRemainingCount.textContent = remaining;
+
+      // Generate completed list
+      const listContainer = document.getElementById('summaryCompletedList');
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+
+      if (completed === 0) {
+        listContainer.innerHTML = `
+          <div class="summary-empty-msg">
+            <i class="fas fa-terminal" style="font-size: 2rem; margin-bottom: 10px; display: block; color: var(--text-dark);"></i>
+            بانتظار إنجاز أول مهمة تكتيكية لتسجيل البيانات...
+          </div>
+        `;
+      } else {
+        completedDays.forEach(dayNum => {
+          const strat = strategicContent[dayNum - 1];
+          const notes = fieldNotes[dayNum] || 'لا توجد ملاحظات تكتيكية مسجلة لهذا اليوم.';
+
+          const item = document.createElement('div');
+          item.className = 'summary-completed-item';
+          item.innerHTML = `
+            <div class="summary-completed-title">
+              <span>${escapeHTML(strat.title)}</span>
+              <span class="summary-completed-day">MISSION_DAY_${dayNum.toString().padStart(2, '0')}</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--muted-gold); margin-top: 5px; font-family: var(--font-tech);">SEC_INTEL // FIELD_NOTES</div>
+            <div class="summary-completed-notes">${escapeHTML(notes)}</div>
+          `;
+          listContainer.appendChild(item);
+        });
+      }
+
+      // Update FINAL STATE Terminal status
+      const finalTerminal = document.getElementById('finalStateTerminal');
+      const lockedState = document.getElementById('terminalLockedState');
+      const unlockedState = document.getElementById('terminalUnlockedState');
+
+      if (finalTerminal && lockedState && unlockedState) {
+        if (completed === total) {
+          finalTerminal.classList.add('unlocked');
+          lockedState.style.display = 'none';
+          unlockedState.style.display = 'block';
+        } else {
+          finalTerminal.classList.remove('unlocked');
+          lockedState.style.display = 'block';
+          unlockedState.style.display = 'none';
+        }
+      }
+    }
+
+    // Toggle Collapsible HUD Archive Sections
+    function toggleArchiveSection(sectionId) {
+      const sec = document.getElementById(sectionId);
+      if (sec) {
+        sec.classList.toggle('expanded');
+      }
+    }
+
+    // Mobile sticky CTA handler
+    function handleMobileCtaClick() {
+      const currentDay = getCurrentActiveDay();
+      const total = 33;
+
+      if (completedDays.length === total) {
+        switchView('summary');
+        const el = document.getElementById('finalStateTerminal');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      switchView('protocol');
+      let targetDay = currentDay;
+      if (!targetDay || completedDays.includes(targetDay)) {
+        for (let i = 1; i <= total; i++) {
+          if (!completedDays.includes(i)) {
+            targetDay = i;
+            break;
+          }
+        }
+      }
+
+      const card = document.getElementById(`mission-card-${targetDay}`);
+      if (card) {
+        if (!card.classList.contains('expanded')) {
+          toggleCard(targetDay);
+        } else {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        card.classList.add('focused-card-highlight');
+        setTimeout(() => {
+          card.classList.remove('focused-card-highlight');
+        }, 3000);
+      }
+    }
+
+    // Play hero video handler
+    const heroVideo = document.getElementById('heroVideo');
+    const heroVideoFallback = document.getElementById('heroVideoFallback');
+
+    function playHeroVideo() {
+      if (heroVideo) {
+        heroVideo.play().then(() => {
+          if (heroVideoFallback) heroVideoFallback.style.display = 'none';
+        }).catch(err => {
+          console.log('Autoplay blocked, user interaction required:', err);
+          if (heroVideoFallback) heroVideoFallback.style.display = 'flex';
+        });
+      }
+    }
+
     // Scroll reveal controller
     function handleScrollReveal() {
       const sections = document.querySelectorAll('.fade-in-section');
@@ -1861,6 +2952,67 @@
 
     // Setup interactive search and filter event listeners
     function setupInteractions() {
+      // INTRO SCREEN DISMISS
+      const introScreen = document.getElementById('introScreen');
+      const enterProtocolBtn = document.getElementById('enterProtocolBtn');
+      const skipIntroBtn = document.getElementById('skipIntroBtn');
+
+      const dismissIntro = () => {
+        if (introScreen) {
+          introScreen.classList.add('fade-out');
+          setTimeout(playHeroVideo, 400);
+        }
+      };
+
+      if (enterProtocolBtn) enterProtocolBtn.addEventListener('click', dismissIntro);
+      if (skipIntroBtn) {
+        skipIntroBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          dismissIntro();
+        });
+      }
+
+      // ESC key to dismiss intro
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && introScreen && !introScreen.classList.contains('fade-out')) {
+          dismissIntro();
+        }
+      });
+
+      // HERO VIDEO FALLBACK CLICK
+      if (heroVideoFallback) {
+        heroVideoFallback.addEventListener('click', () => {
+          if (heroVideo) {
+            heroVideo.play();
+            heroVideoFallback.style.display = 'none';
+          }
+        });
+      }
+
+      // HERO CTAs
+      const heroPrimaryCta = document.getElementById('heroPrimaryCta');
+      const heroSecondaryCta = document.getElementById('heroSecondaryCta');
+
+      if (heroPrimaryCta) {
+        heroPrimaryCta.addEventListener('click', () => {
+          switchView('protocol');
+          document.querySelector('.command-center').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      if (heroSecondaryCta) {
+        heroSecondaryCta.addEventListener('click', () => {
+          switchView('protocol');
+          document.getElementById('protocolViewContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      // MAIN VIEW SWITCHER TABS
+      document.querySelectorAll('.view-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          switchView(tab.dataset.view);
+        });
+      });
+
       // Manual Save Trigger
       manualSaveBtn.addEventListener('click', () => {
         saveState();
@@ -1918,8 +3070,26 @@
         });
       });
 
-      // Monitor scroll behavior for fading elements
-      window.addEventListener('scroll', handleScrollReveal);
+      // Monitor scroll behavior for fading elements & scroll-reactive titles
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        handleScrollReveal();
+
+        // Parallax scroll direction titles (restrained -8px to 8px)
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const titles = document.querySelectorAll('.section-ambient-title, .stage-header, header');
+          titles.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              const progress = (rect.top / window.innerHeight) * 16 - 8;
+              const offset = Math.max(-8, Math.min(8, progress));
+              el.style.transform = `translateY(${offset}px)`;
+            }
+          });
+        }
+
+        lastScrollY = window.scrollY;
+      });
 
       // Initial trigger
       setTimeout(handleScrollReveal, 100);
@@ -1955,6 +3125,9 @@
       recalculateCardStates();
       setupInteractions();
       setupPWAInstaller();
+
+      // Initialize view
+      switchView('protocol');
     }
 
     document.addEventListener('DOMContentLoaded', initTacticalApp);
